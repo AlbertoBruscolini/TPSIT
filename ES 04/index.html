@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ricerca Prodotto - ES 04</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f9;
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 40px auto;
+      padding: 24px;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d7d7db;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #1565d8;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    button:hover {
+      background: #0f52b0;
+    }
+
+    .message {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    .message-error {
+      background: #fdecea;
+      color: #b00020;
+    }
+
+    .result {
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid #e3e3e8;
+      background: #fafbff;
+    }
+
+    .result h2 {
+      margin-top: 0;
+      font-size: 1.3rem;
+    }
+
+    .result p {
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Ricerca Prodotto</h1>
+    <p>Inserisci il codice del prodotto e clicca su <strong>Trova</strong> per visualizzare i dettagli.</p>
+
+    <form id="productForm" novalidate>
+      <label for="productCode">Codice prodotto</label>
+      <input type="text" id="productCode" name="productCode" placeholder="ESEMPIO123" />
+      <button type="submit">Trova</button>
+      <div id="errorMessage" class="message message-error" aria-live="polite"></div>
+    </form>
+
+    <section id="result" class="result" aria-live="polite"></section>
+  </main>
+
+  <script>
+    (function() {
+      var form = document.getElementById('productForm');
+      var result = document.getElementById('result');
+      var errorMessage = document.getElementById('errorMessage');
+
+      function renderProduct(product) {
+        return '<h2>' + product.nome + '</h2>' +
+          '<p><strong>Codice:</strong> ' + product.codice + '</p>' +
+          '<p><strong>Descrizione:</strong> ' + product.descrizione + '</p>' +
+          '<p><strong>Prezzo:</strong> €' + product.prezzo.toFixed(2) + '</p>';
+      }
+
+      function showError(text) {
+        errorMessage.textContent = text;
+        result.innerHTML = '';
+      }
+
+      function clearError() {
+        errorMessage.textContent = '';
+      }
+
+      function fetchProducts(callback) {
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', '/api/prodotti', true);
+        xhr.onreadystatechange = function() {
+          if (xhr.readyState === 4) {
+            if (xhr.status === 200) {
+              try {
+                var products = JSON.parse(xhr.responseText);
+                callback(null, products);
+              } catch (e) {
+                callback('Errore nel parsing della risposta.');
+              }
+            } else {
+              callback('Impossibile recuperare i prodotti dal server.');
+            }
+          }
+        };
+        xhr.send();
+      }
+
+      form.addEventListener('submit', function(event) {
+        event.preventDefault();
+        clearError();
+
+        var code = document.getElementById('productCode').value.trim();
+        if (!code) {
+          showError('Inserisci un codice prodotto.');
+          return;
+        }
+
+        fetchProducts(function(err, products) {
+          if (err) {
+            showError(err);
+            return;
+          }
+
+          var normalized = code.toUpperCase();
+          var product = null;
+
+          for (var i = 0; i < products.length; i += 1) {
+            if (products[i].codice.toUpperCase() === normalized) {
+              product = products[i];
+              break;
+            }
+          }
+
+          if (product) {
+            result.innerHTML = renderProduct(product);
+          } else {
+            showError('Prodotto non trovato. Controlla il codice e riprova.');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+[
+  {"marca": "fiat",       "modello": "500",     "alimentazione": "benzina", "colore": "rosso",   "immagine": "https://placehold.co/220x140/e74c3c/fff?text=Fiat+500"},
+  {"marca": "fiat",       "modello": "panda",   "alimentazione": "hybrid",  "colore": "bianco",  "immagine": "https://placehold.co/220x140/ecf0f1/333?text=Fiat+Panda"},
+  {"marca": "fiat",       "modello": "tipo",    "alimentazione": "diesel",  "colore": "grigio",  "immagine": "https://placehold.co/220x140/95a5a6/fff?text=Fiat+Tipo"},
+  {"marca": "ford",       "modello": "fiesta",  "alimentazione": "benzina", "colore": "blu",     "immagine": "https://placehold.co/220x140/2980b9/fff?text=Ford+Fiesta"},
+  {"marca": "ford",       "modello": "focus",   "alimentazione": "diesel",  "colore": "nero",    "immagine": "https://placehold.co/220x140/2c3e50/fff?text=Ford+Focus"},
+  {"marca": "ford",       "modello": "kuga",    "alimentazione": "hybrid",  "colore": "bianco",  "immagine": "https://placehold.co/220x140/ecf0f1/333?text=Ford+Kuga"},
+  {"marca": "audi",       "modello": "a1",      "alimentazione": "benzina", "colore": "nero",    "immagine": "https://placehold.co/220x140/2c3e50/fff?text=Audi+A1"},
+  {"marca": "audi",       "modello": "a3",      "alimentazione": "diesel",  "colore": "grigio",  "immagine": "https://placehold.co/220x140/7f8c8d/fff?text=Audi+A3"},
+  {"marca": "audi",       "modello": "q3",      "alimentazione": "hybrid",  "colore": "blu",     "immagine": "https://placehold.co/220x140/1a5276/fff?text=Audi+Q3"},
+  {"marca": "volkswagen", "modello": "golf",    "alimentazione": "benzina", "colore": "bianco",  "immagine": "https://placehold.co/220x140/d5d8dc/333?text=VW+Golf"},
+  {"marca": "volkswagen", "modello": "polo",    "alimentazione": "benzina", "colore": "rosso",   "immagine": "https://placehold.co/220x140/c0392b/fff?text=VW+Polo"},
+  {"marca": "toyota",     "modello": "yaris",   "alimentazione": "hybrid",  "colore": "verde",   "immagine": "https://placehold.co/220x140/27ae60/fff?text=Toyota+Yaris"},
+  {"marca": "toyota",     "modello": "corolla", "alimentazione": "hybrid",  "colore": "grigio",  "immagine": "https://placehold.co/220x140/839192/fff?text=Toyota+Corolla"},
+  {"marca": "renault",    "modello": "clio",    "alimentazione": "benzina", "colore": "giallo",  "immagine": "https://placehold.co/220x140/f1c40f/333?text=Renault+Clio"},
+  {"marca": "renault",    "modello": "megane",  "alimentazione": "diesel",  "colore": "bianco",  "immagine": "https://placehold.co/220x140/f0f3f4/333?text=Renault+Megane"}
+]

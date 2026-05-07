@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concessionaria Auto Usate</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Concessionaria Auto Usate</h1>
+    <p>Cerca tra le nostre auto disponibili</p>
+  </header>
+
+  <main>
+    <section class="search-box">
+      <form id="searchForm">
+
+        <div class="field-group">
+          <label for="marca">Marca</label>
+          <select id="marca" name="marca">
+            <option value="">-- Tutte --</option>
+            <option value="fiat">Fiat</option>
+            <option value="ford">Ford</option>
+            <option value="audi">Audi</option>
+            <option value="volkswagen">Volkswagen</option>
+            <option value="toyota">Toyota</option>
+            <option value="renault">Renault</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="modello">Modello</label>
+          <input type="text" id="modello" name="modello" placeholder="es. 500, Golf, Yaris…" />
+        </div>
+
+        <div class="field-group">
+          <label for="alimentazione">Alimentazione</label>
+          <select id="alimentazione" name="alimentazione">
+            <option value="">-- Tutte --</option>
+            <option value="benzina">Benzina</option>
+            <option value="diesel">Diesel</option>
+            <option value="hybrid">Hybrid</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="colore">Colore</label>
+          <input type="text" id="colore" name="colore" placeholder="es. rosso, bianco, blu…" />
+        </div>
+
+        <div class="field-group submit-group">
+          <button type="submit">Cerca</button>
+        </div>
+
+      </form>
+    </section>
+
+    <section id="results"></section>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
