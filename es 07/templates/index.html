@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calcolatrice SOAP - Esercizio 07</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="page">
+    <section class="panel">
+      <h1>Calcolatrice SOAP</h1>
+      <p>Inserisci due numeri e scegli l'operazione. La richiesta viene inoltrata al servizio SOAP del libro.</p>
+
+      <form id="calcForm" class="form">
+        <label for="intA">Valore A</label>
+        <input id="intA" name="intA" type="number" required />
+
+        <label for="intB">Valore B</label>
+        <input id="intB" name="intB" type="number" required />
+
+        <label for="operation">Operazione</label>
+        <select id="operation" name="operation">
+          <option value="Add">Addizione</option>
+          <option value="Subtract">Sottrazione</option>
+          <option value="Multiply">Moltiplicazione</option>
+          <option value="Divide">Divisione</option>
+        </select>
+
+        <button type="submit">Calcola</button>
+      </form>
+
+      <section id="resultBox" class="result-box">
+        <p class="muted">Nessun risultato ancora.</p>
+      </section>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

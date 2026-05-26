@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Country Info Service</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="page">
+    <section class="panel">
+      <h1>Country Info Service</h1>
+      <p class="intro">
+        Scegli un codice ISO dalla lista caricata con <code>ListOfCountryNamesByCode</code>
+        e interroga uno dei servizi disponibili.
+      </p>
+
+      <form id="countryForm" class="form">
+        <label for="isoCode">Codice ISO</label>
+        <select id="isoCode" name="iso_code" required>
+          <option value="">Caricamento in corso...</option>
+        </select>
+
+        <label for="service">Servizio</label>
+        <select id="service" name="service">
+          <option value="capital">CapitalCity</option>
+          <option value="phone">CountryIntPhoneCode</option>
+          <option value="full">FullCountryInfo</option>
+        </select>
+
+        <button type="submit">Interroga</button>
+      </form>
+
+      <section id="resultBox" class="result-box">
+        <p class="muted">Nessun risultato ancora.</p>
+      </section>
+    </section>
+
+    <aside class="panel">
+      <div class="list-header">
+        <h2>Codici disponibili</h2>
+        <button id="refreshBtn" type="button">Aggiorna lista</button>
+      </div>
+      <p class="small">
+        Elenco ottenuto da <code>ListOfCountryNamesByCode</code>.
+      </p>
+      <ul id="countriesList" class="countries-list"></ul>
+    </aside>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

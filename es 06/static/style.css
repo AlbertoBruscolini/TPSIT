@@ -1,0 +1,160 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: #f4f7fb;
+  color: #1f2937;
+}
+
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 20px;
+}
+
+.panel {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+.intro,
+.small,
+.muted {
+  color: #4b5563;
+}
+
+.form {
+  display: grid;
+  gap: 12px;
+  margin: 22px 0;
+}
+
+label {
+  font-weight: 600;
+}
+
+select,
+button {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  font-size: 1rem;
+}
+
+button {
+  border: none;
+  background: #0f766e;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #115e59;
+}
+
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.list-header button {
+  width: auto;
+  white-space: nowrap;
+  background: #1d4ed8;
+}
+
+.list-header button:hover {
+  background: #1e40af;
+}
+
+.result-box {
+  min-height: 180px;
+  padding: 18px;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  background: #f8fbff;
+}
+
+.countries-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  max-height: 560px;
+  overflow-y: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.countries-list li {
+  padding: 10px 14px;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 0.95rem;
+}
+
+.countries-list li:last-child {
+  border-bottom: none;
+}
+
+.country-code {
+  display: inline-block;
+  min-width: 52px;
+  font-weight: 700;
+  color: #0f766e;
+}
+
+.result-card h3 {
+  margin-bottom: 8px;
+}
+
+.result-card p,
+.result-card li {
+  margin-bottom: 8px;
+}
+
+.result-card ul {
+  padding-left: 20px;
+}
+
+.error {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.flag {
+  max-width: 180px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+}
+
+@media (max-width: 840px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+
+  .list-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .list-header button {
+    width: 100%;
+  }
+}
